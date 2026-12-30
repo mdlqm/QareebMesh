@@ -1,2 +1,22 @@
-# QareebMesh
-Qareeb Mesh - Offline Bluetooth + Wi-Fi Direct Android Chat &amp; Walkie-Talkie MVP
+# قريب (Qareeb Mesh) — MVP
+
+تطبيق أندرويد للتواصل المحلي بدون إنترنت أو شريحة اتصال عبر **Bluetooth + Wi-Fi Direct** (`Google Nearby Connections P2P_CLUSTER`).
+
+## المزايا المنفذة في النسخة الأولى (MVP)
+- **اكتشاف واتصال تلقائي بدون نت:** يستخدم `Google Nearby Connections API` لاكتشاف الأجهزة بالبلوتوث والترقية تلقائياً إلى `Wi-Fi Direct` (100–200 متر في الأماكن المفتوحة و15–40 متر داخل المباني).
+- **توجيه Mesh متعدد القفزات (Multi-Hop):** تمرير تلقائي للرسائل عبر الأجهزة الوسيطة مع `TTL` قابل للتخصيص (1 إلى 5 قفزات) ومنع التكرار وحفظ وإعادة إرسال عند عودة الاتصال (`Store-and-Forward`).
+- **الغرفة العامة + محادثات خاصة مشفرة (E2EE):** تشفير طرف لطرف باستخدام **ECDH (P-256) + SHA-256 KDF + AES-256-GCM** للنصوص والرسائل الصوتية.
+- **لاسلكي فوري (Push-to-Talk Walkie-Talkie):** اضغط مطولاً للتحدث بصوت مضغوط (`AAC 16kHz / 24kbps`) مع إمكانية التشغيل التلقائي فور الوصول.
+- **بدون تسجيل حساب ولا رقم جوال:** هوية محلية فورية باسم مستعار ومفاتيح تشفير مولدة على الجهاز.
+- **عمل في الخلفية:** خدمة `ForegroundService` (`connectedDevice`) متوافقة مع Android 8 إلى Android 15.
+
+## البناء السحابي بدون تنزيل SDK محلياً (مناسب للإنترنت المحدود)
+المشروع مزوّد بملف `.github/workflows/build-apk.yml` جاهز:
+1. أنشئ مستودعاً (Repository) على [GitHub](https://github.com/new) وارفع ملفات المشروع (~220 KB فقط).
+2. افتح تبويب **Actions** في المستودع — سيبدأ البناء تلقائياً على خوادم GitHub المجانية (تشغيل الاختبارات + بناء `app-debug.apk`).
+3. حمّل الملف الناتج `qareeb-mesh-debug-apk` (~5–8 MB فقط) وثبّته على جهازين أندرويد للتجربة.
+
+## البناء المحلي (اختياري عبر Android Studio أو سطر الأوامر)
+```bash
+./gradlew testDebugUnitTest assembleDebug
+```

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">قريب</string>
+    <string name="mesh_notification_channel">شبكة قريب المحلية</string>
+    <string name="mesh_notification_channel_desc">إبقاء الاتصال المحلي عبر البلوتوث وWi-Fi Direct نشطاً في الخلفية</string>
+    <string name="mesh_notification_title">شبكة قريب نشطة</string>
+</resources>
